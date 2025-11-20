@@ -1,0 +1,46 @@
+# Configuration file for Motor Failure Prediction Project
+
+# Data Configuration
+data:
+  dataset_path: "data/NASA_Bearing_Dataset/1st_test/1st_test"
+  test_set: "1st_test"  # Options: 1st_test, 2nd_test, 3rd_test
+  sampling_rate: 20000  # Hz - typical for NASA bearing dataset
+  samples_per_file: 20480  # Typical samples per file
+  
+# Feature Engineering
+features:
+  window_size: 2048  # Samples per window
+  overlap: 0.5  # 50% overlap between windows
+  sequence_length: 100  # Number of windows in a sequence
+  failure_threshold_hours: 120  # Hours before failure to label as "faulty"
+  
+# Model Architecture
+model:
+  input_features: 16  # Number of features per timestep
+  cnn_filters: [16, 32, 64]  # Filter sizes for CNN layers
+  lstm_units: 100  # Units per LSTM layer
+  lstm_layers: 2  # Number of LSTM layers
+  dropout_rate: 0.3  # Dropout rate
+  dense_units: 64  # Dense layer units
+  
+# Training Configuration
+training:
+  batch_size: 32
+  epochs: 50
+  learning_rate: 0.001
+  validation_split: 0.2
+  early_stopping_patience: 10
+  reduce_lr_patience: 5
+  reduce_lr_factor: 0.5
+  min_delta: 0.0001
+  
+# Paths
+paths:
+  models_dir: "models"
+  results_dir: "results"
+  checkpoint_dir: "models/checkpoints"
+  
+# Evaluation
+evaluation:
+  metrics: ["accuracy", "precision", "recall", "f1_score", "roc_auc"]
+  target_recall: 0.85  # Target recall (catch 85% of failures)
